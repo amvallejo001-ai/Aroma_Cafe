@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú | Aroma Café</title>
+    
+    <!-- Enlace a Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Enlace a Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-ie34nJJy05sJk9/w/p2Xj8Q9C4wRj1l/fD2z3lF9m2O2vJ2uI2a5/d8R+Q9x8oA=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Estilos CSS adicionales para mejorar el aspecto minimalista */
+        .card-img-top {
+            height: 200px; /* Altura fija para todas las imágenes del menú */
+            object-fit: cover; /* Asegura que la imagen cubra el espacio sin distorsionarse */
+        }
+        .menu-section-title {
+            color: #4b3832; /* Un color marrón oscuro para títulos */
+            border-bottom: 2px solid #8e776e; /* Un borde sutil bajo el título */
+        }
+        
+        /* Estilo para el contenedor del video (opcional) */
+        .video-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <!-- Nota: La imagen 'imagenes/AromaCafe.jpg' no está disponible en este entorno, se recomienda usar una URL de reemplazo para producción. -->
+            <a class="navbar-brand" href="index.html">
+                <img src="https://placehold.co/40x40/50c482/ffffff?text=AC" alt="Aroma Café Logo" width="40" height="40" class="d-inline-block align-text-top rounded-circle me-2">
+                <span class="fw-bold text-success">Aroma Café</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fw-bold" aria-current="page" href="menu.html">Menú</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pedidos.html">Pedidos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="promociones.html">Promociones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-success ms-lg-2" href="contacto.html">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-5">
+            <h1 class="display-3 fw-light text-success">Nuestro Menú</h1>
+            <p class="lead text-muted">Explora nuestras categorías y encuentra tu momento de perfección.</p>
+        </header>
+        
+        <!-- INICIO: Sección de Video de YouTube (Añadido) -->
+        <section class="mb-5">
+            <h2 class="text-center h4 text-success mb-3">Conoce nuestra historia y procesos</h2>
+            <div class="d-flex justify-content-center">
+                <!-- Wrapper para video 16:9 con ancho máximo de 800px y centrado -->
+                <div class="ratio ratio-16x9 video-container" style="max-width: 800px; width: 100%;">
+                    <iframe 
+                        src="https://www.youtube.com/embed/TEH_kNy5Ebk" 
+                        title="Video de YouTube sobre Aroma Café" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+        <!-- FIN: Sección de Video de YouTube -->
+
+        <section class="mb-5">
+            <h2 class="menu-section-title mb-4 pb-2 h3"><i class="fas fa-mug-hot me-2"></i> Bebidas Calientes</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=1" class="card-img-top" alt="Café Americano">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Café Americano</h5>
+                            <p class="card-text text-muted small">Café de grano selecto, tostado medio.</p>
+                            <span class="badge bg-success fs-6">$35 MXN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=2" class="card-img-top" alt="Latte de Vainilla">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Latte de Vainilla</h5>
+                            <p class="card-text text-muted small">Espresso, leche vaporizada y jarabe natural.</p>
+                            <span class="badge bg-success fs-6">$55 MXN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=3" class="card-img-top" alt="Cappuccino">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Cappuccino Clásico</h5>
+                            <p class="card-text text-muted small">El equilibrio perfecto entre espresso, leche y espuma.</p>
+                            <span class="badge bg-success fs-6">$50 MXN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=4" class="card-img-top" alt="Chocolate Caliente">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Chocolate Oaxaqueño</h5>
+                            <p class="card-text text-muted small">Cacao auténtico con un toque de canela y piloncillo.</p>
+                            <span class="badge bg-success fs-6">$65 MXN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-section-title mb-4 pb-2 h3"><i class="fas fa-glass-whiskey me-2"></i> Bebidas Frías</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=5" class="card-img-top" alt="Cold Brew">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Cold Brew Clásico</h5>
+                            <p class="card-text text-muted small">Concentrado de café macerado por 16 horas. Intenso y suave.</p>
+                            <span class="badge bg-success fs-6">$60 MXN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=6" class="card-img-top" alt="Frappuccino Caramelo">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Frappuccino Caramelo</h5>
+                            <p class="card-text text-muted small">Mezcla de café, hielo, caramelo y crema batida.</p>
+                            <span class="badge bg-success fs-6">$75 MXN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=7" class="card-img-top" alt="Limonada Menta">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Limonada con Menta</h5>
+                            <p class="card-text text-muted small">Refrescante limonada natural con hojas de menta fresca.</p>
+                            <span class="badge bg-success fs-6">$45 MXN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=8" class="card-img-top" alt="Té Helado">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Té Helado de Frutos Rojos</h5>
+                            <p class="card-text text-muted small">Infusión fría de hibisco y bayas.</p>
+                            <span class="badge bg-success fs-6">$50 MXN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-section-title mb-4 pb-2 h3"><i class="fas fa-bread-slice me-2"></i> Alimentos</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=9" class="card-img-top" alt="Croissant de mantequilla">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Croissant Clásico</h5>
+                            <p class="card-text text-muted small">Crujiente, elaborado con mantequilla de alta calidad.</p>
+                            <span class="badge bg-success fs-6">$45 MXN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=10" class="card-img-top" alt="Panini de Pavo y Queso">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Panini de Pavo y Queso</h5>
+                            <p class="card-text text-muted small">Queso provolone derretido, pavo y pesto en pan artesanal.</p>
+                            <span class="badge bg-success fs-6">$95 MXN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=11" class="card-img-top" alt="Pastel de Zanahoria">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Pastel de Zanahoria</h5>
+                            <p class="card-text text-muted small">Esponjoso pastel con glaseado de queso crema.</p>
+                            <span class="badge bg-success fs-6">$70 MXN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-5">
+            <h2 class="menu-section-title mb-4 pb-2 h3"><i class="fas fa-seedling me-2"></i> Café en Grano (250g)</h2> 
+            <p class="text-muted lead small">Lleva a casa la calidad Aroma Café. Pregunta por el tueste ideal para tu método de preparación.</p>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=12" class="card-img-top" alt="Bolsa de Café Chiapas">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Origen Chiapas - Altura</h5>
+                            <p class="card-text text-muted small">Tueste medio. Notas a chocolate, caramelo y nueces.</p>
+                            <span class="badge bg-secondary fs-6">$180 MXN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=13" class="card-img-top" alt="Bolsa de Café Veracruz">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Origen Veracruz - Pluma</h5>
+                            <p class="card-text text-muted small">Tueste oscuro. Cuerpo robusto y sabor intenso. Ideal para espresso.</p>
+                            <span class="badge bg-secondary fs-6">$175 MXN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="menu-section-title mb-4 pb-2 h3"><i class="fas fa-tshirt me-2"></i> Merch y Accesorios</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=14" class="card-img-top" alt="Termo de Aroma Café">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Termo Aroma Café</h5>
+                            <p class="card-text text-muted small">Acero inoxidable, mantiene el calor hasta por 6 horas.</p>
+                            <span class="badge bg-secondary fs-6">$250 MXN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <img src="https://picsum.photos/400/200?random=15" class="card-img-top" alt="Taza de Cerámica">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Taza de Cerámica</h5>
+                            <p class="card-text text-muted small">Diseño minimalista, 350ml. Perfecta para tu café matutino.</p>
+                            <span class="badge bg-secondary fs-6">$120 MXN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Aroma Café. Todos los derechos reservados. | Síguenos en Redes Sociales.</p>
+        </div>
+    </footer>
+
+    <!-- Script de Bootstrap 5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // 1. Declaración de Variables del Proyecto Aroma Café
+        
+        // Variables de tipo cadena de texto (String)
+        const nombreCafeteria = "Aroma Café";
+        const productoDestacado = "Cold Brew Clásico";
+        let descripcionProducto = "Concentrado de café macerado por 16 horas, intenso y suave.";
+        const nombreCliente = "Sofía Martínez";
+
+        // Variables de tipo numérico (Number)
+        // Usamos let para los valores del carrito porque cambian con cada compra.
+        const LIMITE_ENVIO_GRATIS = 600.00;
+        const COSTO_ENVIO_ESTANDAR = 80.00;
+        let unidadesEnStock = 15; // Ejemplo: Stock de Croissant Clásico
+        let subtotalActual = 430.00; // Ejemplo del subtotal del carrito
+        
+        // Variables de tipo booleano (Boolean)
+        const tienePromocionesActivas = true;
+        let esEnvioGratisAplicado = (subtotalActual >= LIMITE_ENVIO_GRATIS);
+        const productoEsBebidaFria = true;
+
+        // 2. Ejemplo de Función de Cálculo (para ilustrar el uso de variables)
+        function calcularTotalPedido(subtotal) {
+            let costoEnvio = 0;
+            let aplicaEnvioGratis = subtotal >= LIMITE_ENVIO_GRATIS;
+
+            if (aplicaEnvioGratis) {
+                costoEnvio = 0;
+                console.log(`¡Felicidades! Se aplica envío gratis por un subtotal de $${subtotal.toFixed(2)} MXN.`);
+            } else {
+                costoEnvio = COSTO_ENVIO_ESTANDAR;
+                console.log(`El subtotal es de $${subtotal.toFixed(2)} MXN. Se añade el costo de envío de $${COSTO_ENVIO_ESTANDAR.toFixed(2)} MXN.`);
+            }
+
+            let total = subtotal + costoEnvio;
+            return total;
+        }
+
+        // Ejemplo de uso de la función con los datos del carrito:
+        // let totalFinal = calcularTotalPedido(subtotalActual);
+        // console.log(`El total final del pedido es: $${totalFinal.toFixed(2)} MXN`);
+
+        // NOTA: Para ver los resultados de los 'console.log', debes abrir la consola del desarrollador (F12) en el navegador.
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos y Carrito | Aroma Café</title>
+
+    <!-- Enlaces a Bootstrap 5.3 y Font Awesome (CSS) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        .product-img {
+            height: 180px;
+            object-fit: cover;
+        }
+        /* Estilo para el carrito flotante en escritorio */
+        @media (min-width: 992px) {
+            .cart-sticky {
+                position: sticky;
+                top: 80px; /* Se queda debajo del navbar fijo */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <!-- Se usa un placeholder para la imagen 'imagenes/AromaCafe.jpg' -->
+                <img src="https://placehold.co/40x40/50c482/ffffff?text=AC" alt="Aroma Café Logo" width="40" height="40" class="d-inline-block align-text-top rounded-circle me-2">
+                <span class="fw-bold text-success">Aroma Café</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold" aria-current="page" href="pedidos.html">Pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
+                    <li class="nav-item"><a class="btn btn-outline-success ms-lg-2" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-5">
+            <h1 class="display-4 fw-light text-success">Tu Tienda Aroma Café</h1>
+            <p class="lead text-muted">Selecciona tus favoritos y haz tu pedido en línea.</p>
+        </header>
+
+        <div class="row g-5">
+            
+            <section class="col-lg-8" id="products-section">
+                <h2 class="h3 mb-4 text-success border-bottom pb-2"><i class="fas fa-store me-2"></i> Productos Disponibles</h2>
+                
+                <h3 class="h5 mt-5 mb-3 text-dark">Café en Grano (Para llevar)</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mb-4">
+                    
+                    <!-- Producto 1: Café Chiapas -->
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border">
+                            <img src="https://picsum.photos/400/180?random=12" class="card-img-top product-img" alt="Bolsa de Café Chiapas">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title fw-bold mb-1">Chiapas - Tueste Medio</h5>
+                                <p class="card-text text-muted small mb-2">Notas a chocolate y caramelo (250g).</p>
+                                <p class="card-text fw-bold mb-3">$180.00 MXN</p>
+                                <div class="mt-auto d-grid gap-2">
+                                    <button type="button" class="btn btn-success btn-sm add-to-cart"
+                                        data-id="1"
+                                        data-name="Chiapas - Tueste Medio"
+                                        data-price="180.00">
+                                        <i class="fas fa-cart-plus me-1"></i> Añadir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2: Café Veracruz -->
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border">
+                            <img src="https://picsum.photos/400/180?random=13" class="card-img-top product-img" alt="Bolsa de Café Veracruz">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title fw-bold mb-1">Veracruz - Tueste Oscuro</h5>
+                                <p class="card-text text-muted small mb-2">Cuerpo robusto, ideal para espresso (250g).</p>
+                                <p class="card-text fw-bold mb-3">$175.00 MXN</p>
+                                <div class="mt-auto d-grid gap-2">
+                                    <button type="button" class="btn btn-success btn-sm add-to-cart"
+                                        data-id="2"
+                                        data-name="Veracruz - Tueste Oscuro"
+                                        data-price="175.00">
+                                        <i class="fas fa-cart-plus me-1"></i> Añadir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="h5 mt-5 mb-3 text-dark">Merchandising y Accesorios</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mb-4">
+                    
+                    <!-- Producto 3: Termo -->
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border">
+                            <img src="https://picsum.photos/400/180?random=14" class="card-img-top product-img" alt="Termo Aroma Café">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title fw-bold mb-1">Termo Aroma Café</h5>
+                                <p class="card-text text-muted small mb-2">Acero inoxidable, 450ml.</p>
+                                <p class="card-text fw-bold mb-3">$250.00 MXN</p>
+                                <div class="mt-auto d-grid gap-2">
+                                    <button type="button" class="btn btn-success btn-sm add-to-cart"
+                                        data-id="3"
+                                        data-name="Termo Aroma Café"
+                                        data-price="250.00">
+                                        <i class="fas fa-cart-plus me-1"></i> Añadir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Producto 4: Taza -->
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border">
+                            <img src="https://picsum.photos/400/180?random=15" class="card-img-top product-img" alt="Taza de Cerámica">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title fw-bold mb-1">Taza de Cerámica</h5>
+                                <p class="card-text text-muted small mb-2">Diseño minimalista, 350ml.</p>
+                                <p class="card-text fw-bold mb-3">$120.00 MXN</p>
+                                <div class="mt-auto d-grid gap-2">
+                                    <button type="button" class="btn btn-success btn-sm add-to-cart"
+                                        data-id="4"
+                                        data-name="Taza de Cerámica"
+                                        data-price="120.00">
+                                        <i class="fas fa-cart-plus me-1"></i> Añadir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="alert alert-info mt-5" role="alert">
+                    <i class="fas fa-info-circle me-2"></i> *¿Buscas bebidas y alimentos preparados?* ¡Solicita directamente en nuestro local o llama a la sucursal más cercana! Esta sección es para productos que puedes llevar a casa.
+                </div>
+                
+            </section>
+
+            <aside class="col-lg-4">
+                <div class="card bg-light p-4 shadow-lg border-0 cart-sticky">
+                    <h2 class="h4 mb-4 text-dark border-bottom pb-2"><i class="fas fa-shopping-basket me-2"></i> Tu Carrito</h2>
+                    
+                    <ul class="list-group list-group-flush mb-3" id="cart-items">
+                        <li class="list-group-item d-flex justify-content-center align-items-center bg-light p-3 text-muted" id="cart-empty-message">
+                            El carrito está vacío.
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted small border-bottom mb-2 pb-2">
+                            <span>Envío (<span id="shipping-type">Estándar</span>):</span>
+                            <span id="cart-shipping">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between fw-bold fs-5 pt-3">
+                        <span>Total:</span>
+                        <span class="text-success" id="total-carrito">$0.00 MXN</span>
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                        <button type="button" class="btn btn-success btn-lg shadow-sm" id="btn-proceder-pago">
+                            <i class="fas fa-credit-card me-2"></i> Proceder al Pago
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <small class="text-secondary" id="shipping-message">Envío gratis en pedidos mayores a $600.00 MXN.</small>
+                    </div>
+
+                </div>
+            </aside>
+            
+        </div>
+    </main>
+    
+    <!-- Contenedor del Toast para mensajes de error o éxito (reemplazo de alert) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="statusToast" class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message">
+                    ¡El carrito está vacío! Por favor, agrega productos.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- INICIO: MODAL DE PAGO (Reemplazo de alert) -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="paymentModalLabel"><i class="fas fa-credit-card me-2"></i> Confirmar Pago Seguro</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-center lead small mb-4">Total a Pagar: <span id="modal-total-amount" class="fw-bold text-success">$0.00 MXN</span></p>
+                    
+                    <form id="payment-form">
+                        
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Nombre Completo en la Tarjeta</label>
+                            <!-- Este campo ahora debería aceptar la entrada de texto sin problemas -->
+                            <input type="text" class="form-control" id="fullName" placeholder="Ej: Juan Pérez" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">Número de Tarjeta</label>
+                            <!-- Este campo tiene JavaScript para el formato y ahora acepta la entrada de texto -->
+                            <input type="text" class="form-control" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label for="expiryDate" class="form-label">Fecha de Vencimiento (MM/AA)</label>
+                                <input type="text" class="form-control" id="expiryDate" placeholder="MM/AA" maxlength="5" required pattern="(0[1-9]|1[0-2])\/[0-9]{2}" title="Formato: MM/AA">
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label for="cvv" class="form-label">CVV</label>
+                                <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4" required pattern="\d{3,4}" title="3 o 4 dígitos de seguridad">
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <!-- El botón de pago es de tipo submit para enviar el formulario -->
+                    <button type="submit" form="payment-form" class="btn btn-success"><i class="fas fa-lock me-1"></i> Pagar Ahora</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- FIN: MODAL DE PAGO -->
+
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Aroma Café. Todos los derechos reservados. | Desarrollado con ❤️</p>
+        </div>
+    </footer>
+
+    <!-- Script de Bootstrap 5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        // --- 1. CONFIGURACIÓN DEL CARRITO ---
+        let cart = [];
+        const SHIPPING_COST = 80.00;
+        const FREE_SHIPPING_THRESHOLD = 600.00;
+
+        // Referencias a los elementos del DOM
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartSubtotalElement = document.getElementById('cart-subtotal');
+        const cartShippingElement = document.getElementById('cart-shipping');
+        const shippingTypeElement = document.getElementById('shipping-type');
+        const totalCarritoElement = document.getElementById('total-carrito');
+        const emptyMessageElement = document.getElementById('cart-empty-message');
+        const shippingMessageElement = document.getElementById('shipping-message');
+        const modalTotalAmountElement = document.getElementById('modal-total-amount');
+        const paymentForm = document.getElementById('payment-form');
+        const cardNumberInput = document.getElementById('cardNumber');
+
+        // Inicializar el Modal y el Toast de Bootstrap
+        const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+        const statusToast = new bootstrap.Toast(document.getElementById('statusToast'));
+
+
+        // --- 2. FUNCIONES LÓGICAS DE LA TIENDA ---
+
+        // Función auxiliar para mostrar un Toast (reemplazo de alert)
+        function showToast(message, isSuccess = false) {
+            const toastElement = document.getElementById('statusToast');
+            const toastBody = document.getElementById('toast-message');
+            
+            toastBody.textContent = message;
+            
+            if (isSuccess) {
+                toastElement.classList.remove('bg-danger');
+                toastElement.classList.add('bg-success');
+            } else {
+                toastElement.classList.remove('bg-success');
+                toastElement.classList.add('bg-danger');
+            }
+            
+            // Re-mostrar el toast, asegurando que se oculta antes si ya estaba visible
+            statusToast.hide();
+            statusToast.show();
+        }
+
+
+        // Función principal para renderizar y actualizar el carrito
+        function updateCart() {
+            cartItemsContainer.innerHTML = ''; 
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                // Estado: Carrito vacío
+                emptyMessageElement.style.display = 'flex';
+                cartItemsContainer.appendChild(emptyMessageElement);
+                subtotal = 0;
+            } else {
+                // Estado: Carrito con productos
+                emptyMessageElement.style.display = 'none';
+
+                cart.forEach((item, index) => {
+                    subtotal += item.price * item.quantity;
+
+                    const listItem = document.createElement('li');
+                    listItem.className = 'list-group-item d-flex justify-content-between align-items-center bg-light p-2';
+                    listItem.innerHTML = `
+                        <div>
+                            <span class="fw-bold">${item.name} (x${item.quantity})</span>
+                            <small class="d-block text-muted">${item.quantity} x $${item.price.toFixed(2)}</small>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger border-0 p-0 remove-from-cart" data-index="${index}" title="Eliminar">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    `;
+                    cartItemsContainer.appendChild(listItem);
+                });
+            }
+
+            // 2. Calcular Envío y Total
+            let shipping = SHIPPING_COST;
+            let total = subtotal;
+            let message = '';
+            let type = 'Estándar';
+
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                shipping = 0;
+                type = 'GRATIS';
+                message = '<i class="fas fa-check-circle me-1"></i> ¡Envío <span class="fw-bold">GRATIS</span> aplicado!';
+                shippingMessageElement.classList.remove('text-secondary');
+                shippingMessageElement.classList.add('text-success');
+            } else {
+                total += shipping;
+                const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+                message = `¡Te faltan $${remaining.toFixed(2)} MXN para envío gratis!`;
+                shippingMessageElement.classList.remove('text-success');
+                shippingMessageElement.classList.add('text-secondary');
+            }
+
+            // 3. Actualizar los elementos de resumen en el DOM
+            cartSubtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            cartShippingElement.textContent = shipping === 0 ? 'Gratis' : `$${shipping.toFixed(2)}`;
+            shippingTypeElement.textContent = type;
+            totalCarritoElement.textContent = `$${total.toFixed(2)} MXN`;
+            shippingMessageElement.innerHTML = message;
+            
+            // Actualizar el total en el modal de pago
+            modalTotalAmountElement.textContent = `$${total.toFixed(2)} MXN`;
+
+            // Re-añadir listeners para los botones de eliminar (ya que se han recreado)
+            document.querySelectorAll('.remove-from-cart').forEach(button => {
+                button.addEventListener('click', removeFromCart);
+            });
+        }
+
+        // Función para agregar productos al carrito
+        function addToCart(event) {
+            const button = event.target.closest('.add-to-cart'); 
+            const id = button.dataset.id;
+            const name = button.dataset.name;
+            const price = parseFloat(button.dataset.price);
+
+            const existingItemIndex = cart.findIndex(item => item.id === id);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+
+            updateCart();
+            showToast(`¡${name} añadido al carrito!`, true);
+        }
+
+        // Función para eliminar productos del carrito
+        function removeFromCart(event) {
+            const button = event.target.closest('.remove-from-cart'); 
+            const index = parseInt(button.dataset.index);
+            const itemName = cart[index].name;
+
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                showToast(`Una unidad de ${itemName} ha sido eliminada.`, false);
+            } else {
+                cart.splice(index, 1);
+                showToast(`Producto ${itemName} eliminado completamente.`, false);
+            }
+
+            updateCart();
+        }
+        
+        // Función para dar formato al número de tarjeta (separar cada 4 dígitos)
+        function formatCardNumber(event) {
+            let input = event.target;
+            // Eliminar todos los caracteres no numéricos
+            let value = input.value.replace(/\D/g, ''); 
+            // Limitar a 16 dígitos
+            value = value.substring(0, 16); 
+
+            // Aplicar formato de 4 espacios
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+            
+            input.value = formattedValue;
+        }
+        
+        // Función para dar formato a la fecha de vencimiento (MM/AA)
+        function formatExpiryDate(event) {
+            let input = event.target;
+            let value = input.value.replace(/\D/g, '');
+            
+            if (value.length > 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            } else if (value.length === 2 && event.inputType !== 'deleteContentBackward') {
+                // Si son 2 dígitos y no estamos borrando, añadimos el slash automáticamente
+                value += '/';
+            }
+            
+            input.value = value.substring(0, 5); // Limitar a MM/AA
+        }
+        
+        // Función para restringir el CVV a números
+        function restrictCVV(event) {
+            let input = event.target;
+            input.value = input.value.replace(/\D/g, ''); 
+        }
+
+
+        // --- 3. MANEJO DE EVENTOS ---
+
+        // 1. Inicializar listeners para añadir productos
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', addToCart);
+        });
+
+        // 2. Listener para el botón "Proceder al Pago"
+        document.getElementById('btn-proceder-pago').addEventListener('click', function() {
+            if (cart.length === 0) {
+                // Reemplazo de alert por Toast de error
+                showToast("¡Tu carrito está vacío! Por favor, agrega productos antes de proceder.", false);
+                return;
+            }
+            
+            // Abrir el modal de pago
+            paymentModal.show();
+        });
+
+        // 3. Listener para la simulación de pago dentro del modal
+        paymentForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Detiene el envío real del formulario
+            
+            // Aquí se simularía el envío de datos de pago
+            const fullName = document.getElementById('fullName').value;
+            const total = modalTotalAmountElement.textContent;
+
+            // Cierra el modal
+            paymentModal.hide();
+            
+            // Simulación de respuesta exitosa (reemplazo del segundo alert)
+            // Se usa el Toast para mostrar la confirmación
+            const firstName = fullName.split(' ')[0] || "Cliente";
+            const successMessage = `¡Gracias por tu compra, ${firstName}! Tu pago de ${total} ha sido procesado con éxito.`;
+            showToast(successMessage, true);
+
+            // Vaciar carrito (opcional, para simular el final del proceso)
+            cart = [];
+            updateCart();
+            
+            // Limpiar formulario después del pago exitoso
+            paymentForm.reset();
+        });
+        
+        // 4. Listeners para dar formato a los campos
+        cardNumberInput.addEventListener('input', formatCardNumber);
+        document.getElementById('expiryDate').addEventListener('input', formatExpiryDate);
+        document.getElementById('cvv').addEventListener('input', restrictCVV);
+
+        // 5. Renderizar el carrito al cargar la página
+        updateCart();
+        
+    </script>
+    </body>
+</html>
